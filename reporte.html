@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte de Automatizacion de Estados de Cuenta</title>
+<style>
+  body { font-family: Georgia, serif; font-size: 11pt; color: #1a1a1a; max-width: 900px; margin: 0 auto; padding: 40px 60px; line-height: 1.6; background: #fff; }
+  h1 { font-family: Arial, sans-serif; font-size: 22pt; color: #1F4E79; margin: 32px 0 8px; border-bottom: 3px solid #1F4E79; padding-bottom: 6px; }
+  h2 { font-family: Arial, sans-serif; font-size: 15pt; color: #2E75B6; margin: 24px 0 8px; border-bottom: 1px solid #BDD7EE; padding-bottom: 4px; }
+  h3 { font-family: Arial, sans-serif; font-size: 13pt; color: #404040; margin: 18px 0 6px; }
+  p { margin: 6px 0 10px; }
+  ul { margin: 6px 0 10px; padding-left: 24px; }
+  li { margin: 4px 0; }
+
+  /* KPI grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+  .kpi-card { background: #D6E4F0; border-radius: 6px; padding: 14px 12px; text-align: center; }
+  .kpi-card.green { background: #E2EFDA; }
+  .kpi-card.orange { background: #FCE4D6; }
+  .kpi-card.gray { background: #F2F2F2; }
+  .kpi-value { font-family: Arial, sans-serif; font-size: 24pt; font-weight: bold; color: #1F4E79; display: block; line-height: 1.1; }
+  .kpi-label { font-family: Arial, sans-serif; font-size: 9pt; color: #404040; display: block; margin-top: 4px; }
+  .kpi-sub { font-family: Arial, sans-serif; font-size: 8pt; color: #707070; font-style: italic; display: block; margin-top: 2px; }
+
+  /* Tables */
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 9.5pt; font-family: Arial, sans-serif; }
+  th { background: #1F4E79; color: #fff; padding: 7px 10px; text-align: center; font-weight: bold; }
+  td { padding: 6px 10px; border: 1px solid #D9D9D9; vertical-align: top; }
+  tr:nth-child(even) td { background: #F2F2F2; }
+  tr:nth-child(odd) td { background: #FFFFFF; }
+  td:first-child { text-align: left; }
+  td:not(:first-child) { text-align: center; }
+
+  /* Alert boxes */
+  .alert { border-left: 5px solid #C55A11; background: #FCE4D6; padding: 10px 14px; margin: 12px 0; font-family: Arial, sans-serif; font-size: 10pt; font-style: italic; border-radius: 0 4px 4px 0; }
+  .alert.green { border-color: #375623; background: #E2EFDA; }
+  .alert.yellow { border-color: #C7A500; background: #FFF2CC; }
+
+  /* Page break hints for printing */
+  .page-break { page-break-before: always; margin-top: 40px; }
+
+  /* Cover */
+  .cover { text-align: left; padding: 40px 0 60px; border-bottom: 4px solid #C55A11; margin-bottom: 40px; }
+  .cover h1 { border: none; font-size: 32pt; margin: 0 0 8px; }
+  .cover .subtitle { font-family: Arial, sans-serif; font-size: 18pt; color: #2E75B6; margin: 0 0 6px; }
+  .cover .tagline { font-family: Arial, sans-serif; font-size: 12pt; color: #707070; font-style: italic; }
+  .cover .meta { margin-top: 32px; font-family: Arial, sans-serif; font-size: 10pt; color: #404040; }
+
+  /* Badge */
+  .badge { display: inline-block; background: #FFF2CC; color: #633806; border-radius: 10px; padding: 1px 8px; font-size: 8.5pt; font-family: Arial, sans-serif; margin-left: 4px; }
+  .badge.red { background: #FCE4D6; color: #C55A11; }
+  .badge.green { background: #E2EFDA; color: #375623; }
+
+  /* Footer note */
+  .footer-note { font-family: Arial, sans-serif; font-size: 9pt; color: #909090; font-style: italic; margin-top: 40px; padding-top: 12px; border-top: 1px solid #D9D9D9; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="cover">
+  <div class="subtitle">Reporte de Automatizacion</div>
+  <h1>Estados de Cuenta Bancarios</h1>
+  <div class="tagline">Analisis de Conversion, Integridad y Causa Raiz</div>
+  <div class="meta">
+    <strong>Periodo:</strong> Septiembre 2025 – Mayo 2026 (datos actualizados al 8 de mayo de 2026)<br>
+    <strong>Fecha de emision:</strong> Mayo 8, 2026
+  </div>
+</div>
+
+<!-- 1. RESUMEN EJECUTIVO -->
+<h1>1. Resumen Ejecutivo</h1>
+<p>Este reporte presenta el analisis completo de la automatizacion en el procesamiento de estados de cuenta bancarios para solicitudes de financiamiento automotriz. Se evaluan 87,038 statements procesados desde septiembre 2025, identificando la tasa de conversion automatica, sus causas raiz de fallo activas hoy, y las oportunidades de mejora priorizadas por impacto en el periodo vigente.</p>
+
+<h2>1.1 KPIs Principales (Sep 2025 – Hoy)</h2>
+<div class="kpi-grid">
+  <div class="kpi-card"><span class="kpi-value">87,038</span><span class="kpi-label">Statements procesados</span><span class="kpi-sub">Sep 2025 – May 2026</span></div>
+  <div class="kpi-card green"><span class="kpi-value">66.54%</span><span class="kpi-label">Tasa de automatizacion</span><span class="kpi-sub">57,912 automaticos</span></div>
+  <div class="kpi-card orange"><span class="kpi-value">33.46%</span><span class="kpi-label">Tradicionales</span><span class="kpi-sub">29,126 con analista</span></div>
+  <div class="kpi-card gray"><span class="kpi-value">0%</span><span class="kpi-label">Legacy (manual)</span><span class="kpi-sub">Cortado feb 2025</span></div>
+</div>
+<div class="kpi-grid">
+  <div class="kpi-card"><span class="kpi-value">16,729</span><span class="kpi-label">Applications procesadas</span><span class="kpi-sub">Con al menos 1 statement</span></div>
+  <div class="kpi-card green"><span class="kpi-value">61.8%</span><span class="kpi-label">100% automaticas</span><span class="kpi-sub">10,339 applications</span></div>
+  <div class="kpi-card orange"><span class="kpi-value">18.4%</span><span class="kpi-label">Hibridas</span><span class="kpi-sub">3,080 applications</span></div>
+  <div class="kpi-card gray"><span class="kpi-value">19.8%</span><span class="kpi-label">Tradicionales puras</span><span class="kpi-sub">3,310 applications</span></div>
+</div>
+<div class="alert">La tasa de automatizacion a nivel application (61.8%) es ~5 puntos menor que a nivel statement (66.54%) porque una sola CLABE que falla clasifica toda la application como hibrida o tradicional.</div>
+
+<h2>1.2 Tendencia Mensual</h2>
+<table>
+  <tr><th>Mes</th><th>Automaticos</th><th>Tradicionales</th><th>Total</th><th>% Automatico</th></tr>
+  <tr><td>Sep 2025</td><td>6,012</td><td>3,146</td><td>9,158</td><td>65.65%</td></tr>
+  <tr><td>Oct 2025</td><td>7,658</td><td>3,210</td><td>10,868</td><td>70.46%</td></tr>
+  <tr><td>Nov 2025</td><td>6,141</td><td>3,316</td><td>9,457</td><td>64.94%</td></tr>
+  <tr><td>Dic 2025</td><td>6,271</td><td>3,476</td><td>9,747</td><td>64.34%</td></tr>
+  <tr><td>Ene 2026</td><td>7,272</td><td>3,274</td><td>10,546</td><td>68.96%</td></tr>
+  <tr><td>Feb 2026</td><td>6,703</td><td>4,114</td><td>10,817</td><td>61.97%</td></tr>
+  <tr><td>Mar 2026</td><td>7,590</td><td>3,665</td><td>11,255</td><td>67.44%</td></tr>
+  <tr><td>Abr 2026</td><td>8,546</td><td>4,143</td><td>12,689</td><td>67.35%</td></tr>
+  <tr><td>May 2026 *</td><td>1,719</td><td>782</td><td>2,501</td><td>68.73%</td></tr>
+</table>
+<p><em>* Mayo 2026 parcial (primera semana). Abril 2026 es el mes de mayor volumen con 12,689 statements.</em></p>
+<div class="alert yellow">Alerta: Febrero 2026 registra la tasa mas baja del periodo (61.97%). Se recomienda investigar si hubo cambios operativos o de configuracion en ese mes.</div>
+
+<!-- 2. DIAGNOSTICO CAUSA RAIZ -->
+<h1 class="page-break">2. Diagnostico de Causa Raiz — Statements Tradicionales</h1>
+<p>De los 29,133 statements tradicionales en el periodo analizado, se identificaron 8 causas raiz. El analisis se enfoca en el estado actual del sistema (sep 2025 en adelante).</p>
+
+<h2>2.1 Distribucion por Causa Raiz</h2>
+<table>
+  <tr><th>#</th><th>Causa</th><th>Statements</th><th>Applications</th><th>% Total</th><th>Feb 26</th><th>Mar 26</th><th>Abr 26</th></tr>
+  <tr><td>1</td><td>Banco no cubierto por OCR</td><td>13,981</td><td>4,355</td><td>47.98%</td><td>283</td><td>270</td><td>779</td></tr>
+  <tr><td>3</td><td>Sin OCR score (pipeline no arranco)</td><td>6,977</td><td>2,450</td><td>23.94%</td><td>10</td><td>0</td><td>0</td></tr>
+  <tr><td>5</td><td>OCR ok, proceso no completado</td><td>4,545</td><td>1,952</td><td>15.60%</td><td>1,324</td><td>1,005</td><td>1,493</td></tr>
+  <tr><td>8</td><td>OCR fallo en montos</td><td>1,908</td><td>1,019</td><td>6.55%</td><td>364</td><td>652</td><td>657</td></tr>
+  <tr><td>4</td><td>Rechazo por ingresos insuficientes</td><td>1,318</td><td>487</td><td>4.52%</td><td>353</td><td>392</td><td>533</td></tr>
+  <tr><td>9</td><td>Fixer rescato pero proceso fallo</td><td>257</td><td>193</td><td>0.88%</td><td>108</td><td>39</td><td>56</td></tr>
+  <tr><td>7</td><td>OCR fallo en fechas</td><td>96</td><td>48</td><td>0.33%</td><td>8</td><td>11</td><td>69</td></tr>
+  <tr><td>2</td><td>CLABE no extraida (UUID)</td><td>57</td><td>36</td><td>0.20%</td><td>0</td><td>13</td><td>44</td></tr>
+</table>
+
+<h2>2.2 Analisis por Causa</h2>
+
+<h3>Causa 1 — Banco no cubierto (47.98%)</h3>
+<div class="alert">IMPACTO MAXIMO: 13,981 statements y 4,355 applications afectadas en el periodo total. Esta causa tiene dos sub-periodos con dinamicas completamente distintas.</div>
+<table>
+  <tr><th>Sub-periodo</th><th>Descripcion</th><th>Statements</th><th>Causa raiz</th></tr>
+  <tr><td>Dic 2025 – Feb 2026</td><td>BBANORTE: Banorte con nombre mal extraido por OCR. Banorte SI esta cubierto.</td><td>~988</td><td>Bug de normalizacion — ya resuelto en mar 2026</td></tr>
+  <tr><td>Mar 2026 – Hoy</td><td>Bancos reales no cubiertos: Banbajio, NU, Banregio, Mercado Pago, Afirme, otros.</td><td>~1,251 y creciendo</td><td>Cobertura del proveedor OCR insuficiente</td></tr>
+</table>
+
+<table>
+  <tr><th>Banco</th><th>Feb 26</th><th>Mar 26</th><th>Abr 26</th><th>Crecimiento</th><th>Applications</th></tr>
+  <tr><td>Banbajio</td><td>0</td><td>39</td><td>181</td><td>+364%</td><td>73</td></tr>
+  <tr><td>NU</td><td>0</td><td>50</td><td>163</td><td>+226%</td><td>73</td></tr>
+  <tr><td>Banregio</td><td>0</td><td>46</td><td>132</td><td>+187%</td><td>62</td></tr>
+  <tr><td>Mercado Pago *</td><td>0</td><td>42</td><td>127</td><td>+202%</td><td>60</td></tr>
+  <tr><td>Afirme</td><td>0</td><td>21</td><td>113</td><td>+438%</td><td>44</td></tr>
+  <tr><td>Banjercito</td><td>0</td><td>25</td><td>73</td><td>Estable</td><td>37</td></tr>
+  <tr><td>Hey Banco</td><td>0</td><td>4</td><td>50</td><td>+1,150%</td><td>18</td></tr>
+</table>
+<p><em>* Mercado Pago requiere tratamiento especial — ver seccion 3.</em></p>
+
+<h3>Causa 3 — Sin OCR score (23.94%)</h3>
+<p>6,977 statements de bancos cubiertos que nunca entraron al pipeline de scoring. BBVA (24%), Citibanamex (23%), Banorte (17%) y Santander (11%) son los principales. Importante: esta causa esta practicamente resuelta — el volumen cae a 10 en febrero 2026 y a cero desde marzo.</p>
+<ul><li><strong>Oportunidad de recuperacion:</strong> los 6,977 statements son recuperables retroactivamente si se reprocesa la cola. Bajo costo porque el OCR ya fue exitoso en su momento.</li></ul>
+
+<h3>Causa 5 — OCR ok, proceso no completado (15.60%)</h3>
+<p>4,545 statements donde las 3 validaciones de OCR pasaron correctamente pero el proceso no termino (statement_score = 0 o NULL). Esta causa SI es activa: 1,324 en feb, 1,005 en mar, 1,493 en abr. BBVA representa el 42% de los casos.</p>
+<ul><li><strong>Accion prioritaria:</strong> revisar el handoff entre el scoring de OCR y el siguiente paso del pipeline. Es la causa tecnica activa de mayor impacto despues de los bancos no cubiertos.</li></ul>
+
+<h3>Causa 8 — OCR fallo en montos (6.55%)</h3>
+<p>1,908 statements donde el OCR no pudo validar los montos. Banorte concentra el 44%, seguido de Banco Azteca (20%) y Citibanamex (14%). Tendencia preocupante: crecimiento del 80% en dos meses (364 en feb → 657 en abr).</p>
+
+<h3>Causa 4 — Rechazo por ingresos insuficientes (4.52%)</h3>
+<p>1,318 statements con statement_score = -1. El proceso corrio de principio a fin y determino que los ingresos del solicitante no son suficientes. Esta es la unica causa que NO es un fallo tecnico — es el sistema funcionando correctamente. No requiere ninguna accion de ingenieria.</p>
+
+<!-- 3. MERCADO PAGO -->
+<h1 class="page-break">3. Caso Especial — Mercado Pago</h1>
+<div class="alert yellow">Mercado Pago frecuentemente NO incluye CLABE interbancaria en sus estados de cuenta. La logica de clasificacion estandar por CLABE no aplica directamente y requiere tratamiento diferenciado antes de cualquier integracion.</div>
+<p>A diferencia de los bancos tradicionales, Mercado Pago emite estados de cuenta con numero de cuenta propio (account_number) en lugar de CLABE interbancaria de 18 digitos. El codigo SPEI de Mercado Pago es 722 — sus CLABEs validas siempre empiezan con 722969.</p>
+
+<h2>3.1 Patrones identificados</h2>
+<table>
+  <tr><th>Patron</th><th>Descripcion</th><th>CLABE disponible</th><th>Frecuencia</th></tr>
+  <tr><td>A — Solo UUID</td><td>OCR no extrajo CLABE en ningun mes. Solo account_number disponible.</td><td>No</td><td>Alta</td></tr>
+  <tr><td>B — Mix CLABE + UUID</td><td>OCR extrajo CLABE en algunos meses pero no en todos del mismo solicitante.</td><td>Parcial</td><td>Media</td></tr>
+  <tr><td>C — CLABE valida (722969...)</td><td>OCR extrajo CLABE en todos los meses. Funciona igual que cualquier banco.</td><td>Si</td><td>Media</td></tr>
+</table>
+
+<h2>3.2 Hallazgos adicionales</h2>
+<ul>
+  <li><strong>Duplicados:</strong> varios account_number tienen 6 a 8 statements cuando deberian tener maximo 3. Indica reprocesos o subidas duplicadas. Deben limpiarse antes de clasificar.</li>
+  <li><strong>Recomendacion tecnica:</strong> para patrones A y B, agrupar por account_number en lugar de clabe cuando bank_name = 'Mercado pago' y la CLABE es UUID. Permite clasificar correctamente sin cambios al modelo de OCR.</li>
+  <li><strong>Identificacion por codigo SPEI:</strong> CLABEs validas empiezan con 722969, permitiendo identificar cuentas de Mercado Pago aunque bank_name este vacio.</li>
+</ul>
+
+<!-- 4. PLAN DE ACCION BANCOS -->
+<h1 class="page-break">4. Plan de Accion — Bancos no Cubiertos</h1>
+<p>Priorizado por impacto en el sistema actual (mar–abr 2026), no por volumen historico acumulado.</p>
+
+<h2>4.1 Correcciones sin nueva integracion</h2>
+<table>
+  <tr><th>Accion</th><th>Descripcion</th><th>Impacto estimado</th><th>Esfuerzo</th></tr>
+  <tr><td>Normalizar nombres de banco</td><td>BBANORTE, BBANORte y variantes mapear a 'Banorte'. Aplica a otros bancos con variantes de nombre.</td><td>~135 apps/mes recuperadas (dic–feb)</td><td>Bajo</td></tr>
+  <tr><td>Inferencia de banco por codigo SPEI</td><td>Usar primeros 3 digitos de CLABE para identificar banco cuando bank_name esta vacio. Ej: 072 = Banorte, 722 = Mercado Pago.</td><td>Subconjunto de CLABEs sin banco</td><td>Bajo</td></tr>
+  <tr><td>Agrupacion por account_number en Mercado Pago</td><td>Cuando bank_name = 'Mercado pago' y clabe es UUID, usar account_number como identificador de cuenta.</td><td>Mejora clasificacion de 60+ apps/mes</td><td>Medio</td></tr>
+</table>
+
+<h2>4.2 Integraciones prioritarias por volumen actual</h2>
+<table>
+  <tr><th>Prioridad</th><th>Banco</th><th>Tipo</th><th>Abr 2026</th><th>Tendencia</th><th>Justificacion</th></tr>
+  <tr><td>1</td><td>Banbajio</td><td>Banco tradicional</td><td>181</td><td>+364% vs mar</td><td>Mayor crecimiento absoluto. Banco establecido con perfil crediticio conocido.</td></tr>
+  <tr><td>2</td><td>NU</td><td>Fintech digital</td><td>163</td><td>+226% vs mar</td><td>Segunda fintech mas usada. Base de usuarios joven de alto crecimiento.</td></tr>
+  <tr><td>3</td><td>Banregio</td><td>Banco regional</td><td>132</td><td>+187% vs mar</td><td>Banco fuerte en norte del pais, perfil de solicitante relevante para autos.</td></tr>
+  <tr><td>4</td><td>Mercado Pago</td><td>Fintech pagos</td><td>127</td><td>+202% vs mar</td><td>Requiere logica especial de account_number. Integracion tecnica mas compleja.</td></tr>
+  <tr><td>5</td><td>Afirme</td><td>Banco regional</td><td>113</td><td>+438% vs mar</td><td>Crecimiento mas rapido del periodo. Monitorear si se mantiene en mayo.</td></tr>
+  <tr><td>6</td><td>Banjercito</td><td>Banco gobierno</td><td>73</td><td>Estable</td><td>Volumen consistente. Nicho militar y gobierno federal.</td></tr>
+  <tr><td>7</td><td>Hey Banco</td><td>Fintech digital</td><td>50</td><td>+1,150% vs mar</td><td>Senal temprana muy fuerte. Volumen bajo pero aceleracion maxima del grupo.</td></tr>
+</table>
+
+<!-- 5. OPORTUNIDADES TECNICAS -->
+<h1 class="page-break">5. Oportunidades Tecnicas Activas</h1>
+<p>Causas con solucion tecnica conocida en bancos ya cubiertos. Resolver estas causas no requiere nuevas integraciones con bancos.</p>
+<table>
+  <tr><th>Causa</th><th>Statements activos</th><th>Accion</th><th>Recuperabilidad</th></tr>
+  <tr><td>5 — OCR ok, proceso no completado</td><td>~1,300–1,500/mes activos</td><td>Revisar handoff OCR → siguiente paso. BBVA es 42% del problema.</td><td>Alta — OCR ya exitoso</td></tr>
+  <tr><td>8 — OCR fallo en montos</td><td>~650/mes y creciendo</td><td>Investigar por que Banorte (44%) y Banco Azteca (20%) fallan en montos sistematicamente.</td><td>Media — requiere ajuste de parser</td></tr>
+  <tr><td>3 — Sin OCR score (historico)</td><td>6,977 acumulados, 0 nuevos</td><td>Reprocesar cola de statements sin score de sep 2025 – ene 2026.</td><td>Alta — retroactiva</td></tr>
+  <tr><td>7 — OCR fallo en fechas</td><td>96 total, 69 en abr</td><td>Inbursa (38%) y Citibanamex (37%) concentran el problema. Revisar formato de fechas.</td><td>Media</td></tr>
+  <tr><td>2 — CLABE no extraida (UUID)</td><td>57 total, 44 en abr</td><td>Bancos cubiertos donde el OCR no lee la CLABE. Revisar calidad de imagen de entrada.</td><td>Baja — depende del documento</td></tr>
+</table>
+<div class="alert green">Impacto potencial combinado: resolver causas 3 y 5 podria recuperar ~11,500 statements, elevando la tasa de automatizacion de 66.54% a aproximadamente 79% sobre el volumen actual.</div>
+
+<!-- 6. TENDENCIA POR TIPO -->
+<h1 class="page-break">6. Tendencia Mensual por Tipo de Application</h1>
+<p>La siguiente tabla desglosa las applications en sus tres categorias finales: automaticas, hibridas y tradicionales puras.</p>
+<table>
+  <tr><th>Mes</th><th>Automaticas</th><th>Hibridas</th><th>Tradicionales</th><th>Total</th><th>% Automatico</th></tr>
+  <tr><td>Sep 2025</td><td>994</td><td>356</td><td>384</td><td>1,734</td><td>57.3%</td></tr>
+  <tr><td>Oct 2025</td><td>1,309</td><td>388</td><td>296</td><td>1,993</td><td>65.7%</td></tr>
+  <tr><td>Nov 2025</td><td>1,065</td><td>345</td><td>385</td><td>1,795</td><td>59.3%</td></tr>
+  <tr><td>Dic 2025</td><td>1,142</td><td>354</td><td>407</td><td>1,903</td><td>60.0%</td></tr>
+  <tr><td>Ene 2026</td><td>1,317</td><td>350</td><td>381</td><td>2,048</td><td>64.3%</td></tr>
+  <tr><td>Feb 2026</td><td>1,209</td><td>401</td><td>536</td><td>2,146</td><td>56.3%</td></tr>
+  <tr><td>Mar 2026</td><td>1,364</td><td>392</td><td>414</td><td>2,170</td><td>62.9%</td></tr>
+  <tr><td>Abr 2026</td><td>1,574</td><td>436</td><td>420</td><td>2,430</td><td>64.8%</td></tr>
+  <tr><td>May 2026 *</td><td>378</td><td>59</td><td>88</td><td>525</td><td>72.0%</td></tr>
+</table>
+<p><em>* Mayo 2026 parcial (primera semana).</em></p>
+<div class="alert yellow">Las hibridas son estructuralmente estables — oscilan entre 345 y 436 por mes sin tendencia a bajar. Representan ~18% estructural de solicitantes con multiples cuentas donde una cuenta sistematicamente falla OCR. Las tradicionales son mas volatiles y responden directamente a cambios en cobertura de banco y calidad del pipeline.</div>
+
+<h2>6.1 Bancos mas comunes en applications hibridas</h2>
+<p>El 27% de todas las hibridas involucran un UUID — el solicitante tiene al menos una cuenta cubierta que pasa OCR y otra donde el OCR no pudo extraer la CLABE.</p>
+<table>
+  <tr><th>Combinacion de bancos</th><th>Apps</th><th>% hibridas</th><th>Tipo de problema</th></tr>
+  <tr><td>BBVA + Sin banco (UUID)</td><td>598</td><td>17.4%</td><td>Banco cubierto + CLABE no extraida</td></tr>
+  <tr><td>Santander + Sin banco (UUID)</td><td>166</td><td>4.8%</td><td>Banco cubierto + CLABE no extraida</td></tr>
+  <tr><td>BBVA (meses mixtos)</td><td>154</td><td>4.5%</td><td>Misma CLABE: algunos meses pasan, otros no</td></tr>
+  <tr><td>BBVA + Citibanamex</td><td>149</td><td>4.3%</td><td>Dos bancos cubiertos, uno falla pipeline</td></tr>
+  <tr><td>Citibanamex + Sin banco (UUID)</td><td>130</td><td>3.8%</td><td>Banco cubierto + CLABE no extraida</td></tr>
+  <tr><td>BBVA + Santander</td><td>114</td><td>3.3%</td><td>Dos bancos cubiertos, uno falla pipeline</td></tr>
+  <tr><td>Banorte + BBVA</td><td>110</td><td>3.2%</td><td>Dos bancos cubiertos, uno falla pipeline</td></tr>
+  <tr><td>Banco Azteca + BBVA</td><td>86</td><td>2.5%</td><td>Dos bancos cubiertos, uno falla pipeline</td></tr>
+  <tr><td>Banco Azteca + Sin banco (UUID)</td><td>73</td><td>2.1%</td><td>Banco cubierto + CLABE no extraida</td></tr>
+  <tr><td>Banorte + Sin banco (UUID)</td><td>65</td><td>1.9%</td><td>Banco cubierto + CLABE no extraida</td></tr>
+</table>
+
+<h2>6.2 Bancos mas comunes en applications 100% tradicionales</h2>
+<p>El hallazgo mas importante: BBVA (16.8%), Banorte (13.5%) y Citibanamex (11.1%) son los tres principales — y los tres estan cubiertos. Su causa raiz es fallo de pipeline u OCR, no falta de cobertura. UUID y BBANORTE juntos suman 27% y son resolubles sin nueva integracion.</p>
+<table>
+  <tr><th>Banco</th><th>Applications</th><th>% total tradicionales</th><th>Causa probable</th></tr>
+  <tr><td>Sin banco (UUID)</td><td>1,338</td><td>21.5%</td><td>OCR no extrajo ningun dato — ver seccion 7</td></tr>
+  <tr><td>BBVA</td><td>1,049</td><td>16.8%</td><td>Banco cubierto — fallo de OCR o pipeline (causas 5/8)</td></tr>
+  <tr><td>Banorte</td><td>843</td><td>13.5%</td><td>Banco cubierto — fallo de OCR o pipeline (causas 5/8)</td></tr>
+  <tr><td>Citibanamex</td><td>689</td><td>11.1%</td><td>Banco cubierto — fallo de OCR o pipeline (causas 5/8)</td></tr>
+  <tr><td>Banco Azteca</td><td>441</td><td>7.1%</td><td>Banco cubierto — fallo de montos (causa 8)</td></tr>
+  <tr><td>BBANORTE <span class="badge">nombre mal extraido</span></td><td>349</td><td>5.6%</td><td>Banorte con nombre mal extraido — correccion inmediata</td></tr>
+  <tr><td>Santander</td><td>328</td><td>5.3%</td><td>Banco cubierto — fallo de OCR o pipeline</td></tr>
+  <tr><td>HSBC</td><td>259</td><td>4.2%</td><td>Banco cubierto — fallo de OCR o pipeline</td></tr>
+  <tr><td>Sin banco identificado</td><td>246</td><td>3.9%</td><td>bank_name vacio con CLABE invalida</td></tr>
+  <tr><td>BanCoppel</td><td>112</td><td>1.8%</td><td>Banco cubierto — fallo de montos/fechas</td></tr>
+</table>
+
+<!-- 7. UUID TECNICO -->
+<h1 class="page-break">7. Explicacion Tecnica — UUID en el Campo CLABE</h1>
+<p>Esta seccion explica para desarrolladores por que el campo <code>clabe</code> contiene un UUID en lugar de 18 digitos numericos, como se genera, y que implica para el pipeline de procesamiento.</p>
+<div class="alert">El UUID no es un error de datos. Es un identificador interno que el sistema asigna deliberadamente cuando no existe ninguna CLABE bancaria real que escribir. Firma invariante: <code>clabe ~ '^[0-9a-f-]{36}$'</code>, <code>income_total = 0</code>, <code>total = 0</code>. No hay datos financieros recuperables de estos registros.</div>
+
+<h2>7.1 Los 3 sub-casos que generan un UUID</h2>
+<table>
+  <tr><th>Caso</th><th>veryfi_supported</th><th>document_id</th><th>Mecanismo</th><th>Causa raiz</th></tr>
+  <tr><td>A — Banco no soportado</td><td>false</td><td>Presente</td><td>El sistema identifica que el banco no esta en la lista de Veryfi. No envia el documento a OCR. Asigna UUID como placeholder de CLABE. statement_score = -1 inmediato.</td><td>Banco fuera de cobertura del proveedor</td></tr>
+  <tr><td>B — OCR sin respuesta valida</td><td>true</td><td>Presente</td><td>El banco si esta soportado. Veryfi recibe el documento pero devuelve respuesta vacia o error. No hay CLABE que escribir — UUID como fallback. score_created_at = created_at (mismo instante).</td><td>Documento ilegible, formato no reconocido, o error de Veryfi</td></tr>
+  <tr><td>C — Documento no procesado</td><td>null / vacio</td><td>NULL</td><td>El documento no llego al procesador. Statement creado como registro vacio. Posiblemente archivo corrupto, PDF protegido, o formato invalido.</td><td>Error en carga del documento antes del OCR</td></tr>
+</table>
+
+<h2>7.2 Implicaciones y fixes por caso</h2>
+<ul>
+  <li><strong>Caso A:</strong> ampliar la lista de bancos soportados en Veryfi. No hay fix tecnico dentro del pipeline actual.</li>
+  <li><strong>Caso B — fix recomendado:</strong> capturar el campo CLABE del response de Veryfi antes de declarar la respuesta como fallida. Veryfi puede haber extraido la CLABE parcialmente aunque otras validaciones fallen. Esto convertira algunos UUIDs en CLABEs validas y habilitara el pipeline completo.</li>
+  <li><strong>Caso C:</strong> validar formato y legibilidad del archivo antes de crear el statement. Si el documento es invalido, rechazarlo en el frontend con mensaje claro al usuario.</li>
+  <li><strong>Regla general:</strong> cuando <code>clabe</code> es UUID, nunca intentar parsear los primeros 3 digitos como codigo SPEI. La inferencia de banco por codigo SPEI solo aplica a CLABEs de 18 digitos numericos.</li>
+</ul>
+
+<!-- 8. INTEGRIDAD -->
+<h1 class="page-break">8. Validacion de Integridad de Datos</h1>
+<table>
+  <tr><th>Check</th><th>Estado</th><th>Detalle</th></tr>
+  <tr><td>Registros borrados (deleted_at)</td><td>Limpio</td><td>0 registros — tabla pre-filtrada en produccion</td></tr>
+  <tr><td>Bug migracion (method vacio)</td><td>Limpio</td><td>0 registros activos</td></tr>
+  <tr><td>Legacy (manual) post-feb 2025</td><td>Limpio</td><td>Ultimo registro: feb 2025. Migracion exitosa.</td></tr>
+  <tr><td>CLABEs con &lt; 3 statements</td><td>Normal</td><td>Son solicitudes en proceso, no errores de datos</td></tr>
+  <tr><td>CLABEs con metodos mixtos</td><td>Marginal</td><td>60 CLABEs total — se clasifican como traditional</td></tr>
+  <tr><td>CLABEs UUID (OCR fallo total)</td><td>Monitoreado</td><td>26,440 statements historicos, 99.3% traditional</td></tr>
+  <tr><td>Statements con end_date futura (&gt;2030)</td><td>Marginal</td><td>~60 registros con fechas corruptas</td></tr>
+  <tr><td>Mercado Pago con &gt;3 statements/cuenta</td><td>Monitorear</td><td>Varios account_number con 6–8 statements (reprocesos)</td></tr>
+</table>
+<p><em>Nota: la tabla statements ya viene pre-filtrada en produccion (deleted_at = 0, method_vacio = 0). El filtro WHERE deleted_at IS NULL AND analysis_method != '' se mantiene en todas las queries por claridad y proteccion ante cambios futuros.</em></p>
+
+<!-- 9. APENDICE -->
+<h1 class="page-break">9. Apendice — Referencia Tecnica</h1>
+
+<h2>9.1 Taxonomia de Causas Raiz</h2>
+<table>
+  <tr><th>Causa</th><th>Condicion tecnica</th><th>Activa hoy</th><th>Recuperable</th></tr>
+  <tr><td>1 — Banco no cubierto</td><td>bank_name no esta en los 9 bancos soportados</td><td>Si, creciendo</td><td>Con nueva integracion</td></tr>
+  <tr><td>2 — CLABE no extraida</td><td>clabe es UUID en lugar de 18 digitos</td><td>Marginal</td><td>No</td></tr>
+  <tr><td>3 — Sin OCR score</td><td>No existe registro en statement_ocr_scores</td><td>No (resuelta)</td><td>Si, retroactiva</td></tr>
+  <tr><td>4 — Rechazo ingresos</td><td>statement_score = -1</td><td>Si (normal)</td><td>No aplica</td></tr>
+  <tr><td>5 — OCR ok, proceso incompleto</td><td>Validaciones true, score = 0 o NULL</td><td>Si, activa</td><td>Si</td></tr>
+  <tr><td>6 — OCR respuesta invalida</td><td>valid_response = false, sin fixer</td><td>Marginal</td><td>Parcial</td></tr>
+  <tr><td>7 — OCR fechas invalidas</td><td>valid_date_transactions = false, sin fixer</td><td>Marginal, subiendo</td><td>Parcial</td></tr>
+  <tr><td>8 — OCR montos invalidos</td><td>valid_amounts_transactions = false, sin fixer</td><td>Si, creciendo</td><td>Parcial</td></tr>
+  <tr><td>9 — Fixer rescato, proceso fallo</td><td>Al menos un correction = true, igual traditional</td><td>Marginal</td><td>Investigar</td></tr>
+</table>
+
+<h2>9.2 Bancos cubiertos por el proveedor OCR</h2>
+<p>Los 9 bancos actualmente soportados son: Banco Azteca, Bancoppel, Banorte, BBVA, CitiBanamex, HSBC, Inbursa, Santander y Scotiabank. Cualquier statement de un banco fuera de esta lista sera procesado como traditional independientemente de la calidad del documento.</p>
+
+<h2>9.3 Logica de clasificacion en 3 niveles</h2>
+<ul>
+  <li><strong>Nivel 1 — Statement:</strong> cada fila tiene su propio analysis_method (automatic, traditional, manual).</li>
+  <li><strong>Nivel 2 — CLABE:</strong> automatica solo si los 3 statements son automatic. Cualquier fallo clasifica toda la CLABE como traditional.</li>
+  <li><strong>Nivel 3 — Application:</strong> automatica solo si todas sus CLABEs son automaticas. Si hay CLABEs con metodos distintos = Hibrida.</li>
+</ul>
+
+<div class="footer-note">Reporte generado con datos de produccion al 8 de mayo de 2026.</div>
+
+</body>
+</html>
